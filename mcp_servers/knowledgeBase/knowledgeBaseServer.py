@@ -8,7 +8,7 @@ mcp = FastMCP("Knowledge Base Server")
 
 
 @mcp.tool()
-def search_knowledge_base(query):
+def search_knowledge_base(query: str):
     """Searches the company's knowledge base: leave, medical, HR, hiring, tech, incident reports and travel expense policies. Use it for any question about company policies or documents Returns the most relavant passages with their source"""
     
     logger.info(f"in the search_knowledge function in tools.py")

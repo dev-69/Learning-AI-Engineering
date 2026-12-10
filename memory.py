@@ -9,7 +9,7 @@ CHAT_FOLDER = os.getenv("CHAT_FOLDER")
 
 # loading chat from the path
 def load_chat(path):
-    with open(path, "r", encoding="utf -8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     return data
