@@ -1,0 +1,14 @@
+{
+    "title": "Seriously ??",
+    "updated": "2026-12-10_23:03:00",
+    "messages": [
+        {
+            "role": "user",
+            "content": "Seriously ??"
+        },
+        {
+            "role": "assistant",
+            "content": "I'm here to help! What's on your mind? \ud83d\ude0a"
+        }
+    ]
+}

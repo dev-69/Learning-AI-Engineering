@@ -1,0 +1,34 @@
+from fastmcp import FastMCP
+from rag import search
+import logging
+
+logger = logging.getLogger(__name__)
+
+mcp = FastMCP("Knowledge Base Server")
+
+
+@mcp.tool()
+def search_knowledge_base(query):
+    """Searches the company's knowledge base: leave, medical, HR, hiring, tech, incident reports and travel expense policies. Use it for any question about company policies or documents Returns the most relavant passages with their source"""
+    
+    logger.info(f"in the search_knowledge function in tools.py")
+    results = search(query, top_k=3)
+
+    logger.info(f"Knowledge Base search: {query}")
+    for r in results:
+        logger.info(f"  {r['score']:.2f} - {r['source']} #{r['chunk_id']}")
+
+    blocks = []
+    for r in results:
+        sourceFileName  = r['source']
+        chunkID         = r['chunk_id']
+        chunkText       = r['text']
+
+        header = f"[{sourceFileName} #{chunkID}]"
+        block = f"{header}\n{chunkText}"
+        blocks.append(block)
+
+    return "\n\n".join(blocks) 
+
+
+mcp.run()
